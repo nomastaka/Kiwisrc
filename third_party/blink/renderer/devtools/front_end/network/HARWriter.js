@@ -46,6 +46,19 @@ Network.HARWriter = class {
 
   /**
    * @param {!Array<!SDK.NetworkRequest>} requests
+   * @param {!Common.Progress} progress
+   * @return {!Promise<?Blob>}
+   */
+  static async toBlob(requests, progress) {
+    const compositeProgress = new Common.CompositeProgress(progress);
+    const content = await Network.HARWriter._harStringForRequests(requests, compositeProgress);
+    if (progress.isCanceled())
+      return null;
+    return new Blob([content], {type: 'application/json'});
+  }
+
+  /**
+   * @param {!Array<!SDK.NetworkRequest>} requests
    * @param {!Common.CompositeProgress} compositeProgress
    * @return {!Promise<string>}
    */

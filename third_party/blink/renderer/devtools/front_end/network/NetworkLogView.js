@@ -1308,6 +1308,23 @@ Network.NetworkLogView = class extends UI.VBox {
     const url = SDK.targetManager.mainTarget().inspectedURL();
     const parsedURL = url.asParsedURL();
     const filename = parsedURL ? parsedURL.host : 'network-log';
+
+    if (/Android/i.test(navigator.userAgent)) {
+      const progressIndicator = new UI.ProgressIndicator();
+      this._progressBarContainer.appendChild(progressIndicator.element);
+      const blob = await Network.HARWriter.toBlob(this._harRequests(), progressIndicator);
+      if (blob) {
+        const downloadURL = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.download = filename + '.har';
+        link.href = downloadURL;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(downloadURL), 0);
+      }
+      progressIndicator.done();
+      return;
+    }
+
     const stream = new Bindings.FileOutputStream();
 
     if (!await stream.open(filename + '.har'))
