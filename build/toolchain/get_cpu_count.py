@@ -13,7 +13,7 @@ def main():
   except:
     cpu_count = 1
 
-  print cpu_count
+  print(cpu_count)
   return 0
 
 

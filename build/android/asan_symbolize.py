@@ -84,7 +84,7 @@ def _PrintSymbolized(asan_input, arch):
   # Maps library -> { address -> [(symbol, location, obj_sym_with_offset)...] }
   all_symbols = collections.defaultdict(dict)
 
-  for library, items in libraries.iteritems():
+  for library, items in libraries.items():
     libname = _TranslateLibPath(library, asan_libs)
     lib_relative_addrs = set([i.rel_address for i in items])
     # pylint: disable=no-member
@@ -104,9 +104,9 @@ def _PrintSymbolized(asan_input, arch):
       # that usually one wants to display the last list item, not the first.
       # The code below takes the first, is this the best choice here?
       s = all_symbols[m.library][m.rel_address][0]
-      print '%s%s %s %s' % (m.prefix, m.pos, s[0], s[1])
+      print('%s%s %s %s' % (m.prefix, m.pos, s[0], s[1]))
     else:
-      print log_line.raw
+      print(log_line.raw)
 
 
 def main():

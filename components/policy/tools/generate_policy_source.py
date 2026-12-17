@@ -120,7 +120,7 @@ class PolicyDetails:
     self.platforms.sort()
     self.is_supported = expected_platform in self.platforms
 
-    if not PolicyDetails.TYPE_MAP.has_key(policy['type']):
+    if not (policy['type']) in PolicyDetails.TYPE_MAP:
       raise NotImplementedError('Unknown policy type for %s: %s' %
                                 (policy['name'], policy['type']))
     self.policy_type, self.protobuf_type, self.policy_protobuf_type, \
@@ -461,7 +461,7 @@ class SchemaNodesGenerator:
   def IsConsecutiveInterval(self, seq):
     sortedSeq = sorted(seq)
     return all(sortedSeq[i] + 1 == sortedSeq[i + 1]
-               for i in xrange(len(sortedSeq) - 1))
+               for i in range(len(sortedSeq) - 1))
 
   def GetEnumIntegerType(self, schema, name):
     assert all(type(x) == int for x in schema['enum'])
@@ -534,8 +534,8 @@ class SchemaNodesGenerator:
 
     |schema|: a valid JSON schema in a dictionary.
     |name|: the name of the current node, for the generated comments."""
-    if schema.has_key('$ref'):
-      if schema.has_key('id'):
+    if ('$ref') in schema:
+      if ('id') in schema:
         raise RuntimeError("Schemas with a $ref can't have an id")
       if not isinstance(schema['$ref'], types.StringTypes):
         raise RuntimeError("$ref attribute must be a string")
@@ -611,10 +611,10 @@ class SchemaNodesGenerator:
     Generate().
     """
     index = self.Generate(schema, name)
-    if not schema.has_key('id'):
+    if not ('id') in schema:
       return index
     id_str = schema['id']
-    if self.id_map.has_key(id_str):
+    if (id_str) in self.id_map:
       raise RuntimeError('Duplicated id: ' + id_str)
     self.id_map[id_str] = index
     return index
@@ -676,7 +676,7 @@ class SchemaNodesGenerator:
   def GetByID(self, id_str):
     if not isinstance(id_str, types.StringTypes):
       return id_str
-    if not self.id_map.has_key(id_str):
+    if not (id_str) in self.id_map:
       raise RuntimeError('Invalid $ref: ' + id_str)
     return self.id_map[id_str]
 

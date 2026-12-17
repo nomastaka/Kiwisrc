@@ -29,7 +29,7 @@ SCRIPT_TEMPLATE = textwrap.dedent(
       for arg, path in script_path_args:
         script_args.extend([arg, resolve(path)])
       script_cmd = [script_path] + script_args + argv
-      print ' '.join(script_cmd)
+      print(' '.join(script_cmd))
       os.execv(script_path, script_cmd)
 
     if __name__ == '__main__':
@@ -72,7 +72,7 @@ def main(args):
         script_args=script_args,
         script_path_args=script_path_args))
 
-  os.chmod(args.script_output_path, 0750)
+  os.chmod(args.script_output_path, 0o750)
 
   if args.depfile:
     build_utils.WriteDepfile(args.depfile, args.script_output_path)

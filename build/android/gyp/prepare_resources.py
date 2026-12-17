@@ -110,7 +110,7 @@ def _ZipResources(resource_dirs, zip_path, ignore_pattern):
         files_to_zip[archive_path] = path
   resource_utils.CreateResourceInfoFile(files_to_zip_without_generated,
                                         zip_path)
-  build_utils.DoZip(files_to_zip.iteritems(), zip_path)
+  build_utils.DoZip(files_to_zip.items(), zip_path)
 
 
 def _GenerateRTxt(options, dep_subdirs, gen_dir):

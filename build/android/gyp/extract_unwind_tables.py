@@ -197,7 +197,7 @@ def _WriteCfiData(cfi_data, out_file):
   # Store mapping between the functions to the index.
   func_addr_to_index = {}
   previous_func_end = 0
-  for addr, function in sorted(cfi_data.iteritems()):
+  for addr, function in sorted(cfi_data.items()):
     # Add an empty function entry when functions CFIs are missing between 2
     # functions.
     if previous_func_end != 0 and addr - previous_func_end  > 4:
@@ -243,7 +243,7 @@ def _WriteCfiData(cfi_data, out_file):
   _Write4Bytes(out_file, len(func_addr_to_index) * 6)
 
   # Write the UNW_INDEX table. First list of addresses and then indices.
-  sorted_unw_index = sorted(func_addr_to_index.iteritems())
+  sorted_unw_index = sorted(func_addr_to_index.items())
   for addr, index in sorted_unw_index:
     _Write4Bytes(out_file, addr)
   for addr, index in sorted_unw_index:

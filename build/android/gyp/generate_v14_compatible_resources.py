@@ -50,10 +50,10 @@ ATTRIBUTES_TO_MAP = {'paddingStart' : 'paddingLeft',
                      'layout_toEndOf' : 'layout_toRightOf'}
 
 ATTRIBUTES_TO_MAP = dict(['android:' + k, 'android:' + v] for k, v
-                         in ATTRIBUTES_TO_MAP.iteritems())
+                         in ATTRIBUTES_TO_MAP.items())
 
 ATTRIBUTES_TO_MAP_REVERSED = dict([v, k] for k, v
-                                  in ATTRIBUTES_TO_MAP.iteritems())
+                                  in ATTRIBUTES_TO_MAP.items())
 
 
 def IterateXmlElements(node):

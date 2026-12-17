@@ -21,8 +21,13 @@ import time
 try:
   import urllib2 as urllib
 except ImportError: # For Py3 compatibility
-  import urllib.request as urllib
-  import urllib.error as urllib
+  import types
+  import urllib.error
+  import urllib.request
+  urllib = types.SimpleNamespace(
+      urlopen=urllib.request.urlopen,
+      URLError=urllib.error.URLError,
+      HTTPError=urllib.error.HTTPError)
 import zipfile
 # Do NOT CHANGE this if you don't know what you're doing -- see
 # https://chromium.googlesource.com/chromium/src/+/master/docs/updating_clang.md
@@ -86,7 +91,7 @@ def DownloadUrl(url, output_file):
       sys.stdout.write('Downloading %s ' % url)
       sys.stdout.flush()
       response = urllib.urlopen(url)
-      total_size = int(response.info().getheader('Content-Length').strip())
+      total_size = int(response.info().get('Content-Length').strip())
       bytes_done = 0
       dots_printed = 0
       while True:
@@ -95,7 +100,7 @@ def DownloadUrl(url, output_file):
           break
         output_file.write(chunk)
         bytes_done += len(chunk)
-        num_dots = TOTAL_DOTS * bytes_done / total_size
+        num_dots = TOTAL_DOTS * bytes_done // total_size
         sys.stdout.write('.' * (num_dots - dots_printed))
         sys.stdout.flush()
         dots_printed = num_dots
@@ -887,7 +892,7 @@ def main():
   # Don't buffer stdout, so that print statements are immediately flushed.
   # Do this only after --print-revision has been handled, else we'll get
   # an error message when this script is run from gn for some reason.
-  sys.stdout = os.fdopen(sys.stdout.fileno(), 'w', 0)
+  sys.stdout = os.fdopen(sys.stdout.fileno(), 'w', 1)
   if use_head_revision:
     # Use a real revision number rather than HEAD to make sure that the stamp
     # file logic works.

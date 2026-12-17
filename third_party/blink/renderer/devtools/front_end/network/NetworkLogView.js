@@ -1312,14 +1312,23 @@ Network.NetworkLogView = class extends UI.VBox {
     if (/Android/i.test(navigator.userAgent)) {
       const progressIndicator = new UI.ProgressIndicator();
       this._progressBarContainer.appendChild(progressIndicator.element);
-      const blob = await Network.HARWriter.toBlob(this._harRequests(), progressIndicator);
+      let blob = null;
+      try {
+        blob = await Network.HARWriter.toBlob(this._harRequests(), progressIndicator);
+      } catch (e) {
+        Common.console.error('Failed to export HAR: ' + e);
+      }
       if (blob) {
         const downloadURL = URL.createObjectURL(blob);
         const link = document.createElement('a');
-        link.download = filename + '.har';
+        link.download = filename.replace(/[\\/:*?"<>|]/g, '_').substring(0, 120) + '.har';
         link.href = downloadURL;
+        document.body.appendChild(link);
         link.click();
-        setTimeout(() => URL.revokeObjectURL(downloadURL), 0);
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(downloadURL), 60000);
+      } else {
+        Common.console.error('Failed to export HAR: no network requests to export.');
       }
       progressIndicator.done();
       return;

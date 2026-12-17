@@ -490,7 +490,7 @@ def _CreateResourceInfoFile(
     if os.path.exists(zip_info_file_path):
       with open(zip_info_file_path, 'r') as zip_info_file:
         lines.update(zip_info_file.readlines())
-  for dest, source in renamed_paths.iteritems():
+  for dest, source in renamed_paths.items():
     lines.add('Rename:{},{}\n'.format(dest, source))
   with open(apk_info_path, 'w') as info_file:
     info_file.writelines(sorted(lines))

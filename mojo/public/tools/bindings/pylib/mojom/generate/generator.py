@@ -185,7 +185,7 @@ class Generator(object):
 
   def Write(self, contents, filename):
     if self.output_dir is None:
-      print contents
+      print(contents)
       return
     full_path = os.path.join(self.output_dir, filename)
     WriteFile(contents, full_path)

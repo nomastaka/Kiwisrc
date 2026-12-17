@@ -19,7 +19,7 @@ import tempfile
 import zipfile
 
 # Some clients do not add //build/android/gyp to PYTHONPATH.
-import md5_check  # pylint: disable=relative-import
+from util import md5_check
 
 sys.path.append(os.path.join(os.path.dirname(__file__), os.pardir, os.pardir))
 from pylib import constants
@@ -40,7 +40,7 @@ AAPT_IGNORE_PATTERN = ':'.join([
     '*.d.stamp', # Ignore stamp files
     ])
 HERMETIC_TIMESTAMP = (2001, 1, 1, 0, 0, 0)
-_HERMETIC_FILE_ATTR = (0644 << 16L)
+_HERMETIC_FILE_ATTR = (0o644 << 16)
 
 
 @contextlib.contextmanager
@@ -232,7 +232,7 @@ def IsSymlink(zip_file, name):
 
   # The two high-order bytes of ZipInfo.external_attr represent
   # UNIX permissions and file type bits.
-  return stat.S_ISLNK(zi.external_attr >> 16L)
+  return stat.S_ISLNK(zi.external_attr >> 16)
 
 
 def ExtractAll(zip_path, path=None, no_clobber=True, pattern=None,
@@ -294,7 +294,7 @@ def AddToZipHermetic(zip_file, zip_path, src_path=None, data=None,
 
   if src_path and os.path.islink(src_path):
     zipinfo.filename = zip_path
-    zipinfo.external_attr |= stat.S_IFLNK << 16L # mark as a symlink
+    zipinfo.external_attr |= stat.S_IFLNK << 16 # mark as a symlink
     zip_file.writestr(zipinfo, os.readlink(src_path))
     return
 
@@ -327,7 +327,7 @@ def DoZip(inputs, output, base_dir=None, compress_fn=None):
   """
   input_tuples = []
   for tup in inputs:
-    if isinstance(tup, basestring):
+    if isinstance(tup, str):
       tup = (os.path.relpath(tup, base_dir), tup)
     input_tuples.append(tup)
 
@@ -357,7 +357,7 @@ def MergeZips(output, inputs, exclude_patterns=None, path_transform=None):
   path_transform = path_transform or (lambda p, z: p)
   added_names = set()
 
-  output_is_already_open = not isinstance(output, basestring)
+  output_is_already_open = not isinstance(output, str)
   if output_is_already_open:
     assert isinstance(output, zipfile.ZipFile)
     out_zip = output
@@ -384,13 +384,13 @@ def MergeZips(output, inputs, exclude_patterns=None, path_transform=None):
 
 
 def PrintWarning(message):
-  print 'WARNING: ' + message
+  print('WARNING: ' + message)
 
 
 def PrintBigWarning(message):
-  print '*****     ' * 8
+  print('*****     ' * 8)
   PrintWarning(message)
-  print '*****     ' * 8
+  print('*****     ' * 8)
 
 
 def GetSortedTransitiveDependencies(top, deps_func):
@@ -446,7 +446,7 @@ def GetPythonDependencies():
 def GetModulePaths():
   """Returns the paths to all of the modules in sys.modules."""
   ForceLazyModulesToLoad()
-  return (m.__file__ for m in sys.modules.itervalues()
+  return (m.__file__ for m in sys.modules.values()
           if m is not None and hasattr(m, '__file__'))
 
 

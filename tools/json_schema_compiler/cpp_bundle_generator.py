@@ -32,7 +32,7 @@ def _RemoveUnneededFields(schema):
   # Return a copy so that we don't pollute the global api object, which may be
   # used elsewhere.
   ret = copy.deepcopy(schema)
-  _RemoveKey(ret, 'description', basestring)
+  _RemoveKey(ret, 'description', str)
   _RemoveKey(ret, 'compiler_options', dict)
   _RemoveKey(ret, 'nodoc', bool)
   _RemoveKey(ret, 'nocompile', bool)
@@ -342,7 +342,7 @@ class _SchemasCCGenerator(object):
       max_length = 8192
       segments = [json_content[i:i + max_length].replace('\\', '\\\\')
                                                 .replace('"', '\\"')
-                  for i in xrange(0, len(json_content), max_length)]
+                  for i in range(0, len(json_content), max_length)]
       c.Append('const char %s[] = "%s";' %
           (_FormatNameAsConstant(namespace.name), '" "'.join(segments)))
     c.Append('}  // namespace')

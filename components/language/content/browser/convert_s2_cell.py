@@ -47,7 +47,7 @@ def ExtractCellIds(language_districts):
             # to reduce binary size.
             coarse_cell_id = cell_id[:-8]
             # Change language code to language_enum to save some space.
-            if not language_code_enum.has_key(language_code):
+            if not (language_code) in language_code_enum:
                 language_code_enum[language_code] = len(language_code_enum)
             language_enum = language_code_enum[language_code]
             cell_language_code_pairs.append((coarse_cell_id, language_enum))
@@ -58,7 +58,7 @@ def ExtractLanguageCodeCounts(cell_language_code_pairs):
     """Convert a list of cell_id : language_code pairs to cell_ids and counts"""
     language_code_cell_id = {}
     for cell_lang in cell_language_code_pairs:
-        if not language_code_cell_id.has_key(cell_lang[1]):
+        if not (cell_lang[1]) in language_code_cell_id:
             language_code_cell_id[cell_lang[1]] = []
         language_code_cell_id[cell_lang[1]].append(cell_lang[0])
     language_counts = []

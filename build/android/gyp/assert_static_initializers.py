@@ -33,22 +33,22 @@ def main():
   si_count = resource_sizes.AnalyzeStaticInitializers(
       args.apk, args.tool_prefix, False, '.', ignored_libs)
   if si_count != args.expected_count:
-    print 'Expected {} static initializers, but found {}.'.format(
-        args.expected_count, si_count)
+    print('Expected {} static initializers, but found {}.'.format(
+        args.expected_count, si_count))
     if args.expected_count > si_count:
-      print 'You have removed one or more static initializers. Thanks!'
-      print 'To fix the build, update the expectation in:'
-      print '    //chrome/android/static_initializers.gni'
+      print('You have removed one or more static initializers. Thanks!')
+      print('To fix the build, update the expectation in:')
+      print('    //chrome/android/static_initializers.gni')
     else:
-      print 'Dumping static initializers via dump-static-initializers.py:'
+      print('Dumping static initializers via dump-static-initializers.py:')
       sys.stdout.flush()
       resource_sizes.AnalyzeStaticInitializers(
           args.apk, args.tool_prefix, True, '.', ignored_libs)
       print
-      print 'If the above list is not useful, consider listing them with:'
-      print '    //tools/binary_size/diagnose_bloat.py'
+      print('If the above list is not useful, consider listing them with:')
+      print('    //tools/binary_size/diagnose_bloat.py')
       print
-      print 'For more information:'
+      print('For more information:')
       print ('    https://chromium.googlesource.com/chromium/src/+/master/docs/'
              'static_initializers.md')
     sys.exit(1)

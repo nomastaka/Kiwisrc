@@ -39,7 +39,7 @@ def main():
         flag_name=args.flag_name,
         output_directory=os.path.abspath(args.output_directory)))
 
-  os.chmod(args.output, 0750)
+  os.chmod(args.output, 0o750)
 
 
 if __name__ == '__main__':

@@ -188,14 +188,14 @@ def write_version(version_info, name_tag, data_file):
     'between': 'kBetween',
     '': 'kUnknown',
   }
-  assert op_map.has_key(op)
+  assert (op) in op_map
   data_file.write('GpuControlList::%s, ' % op_map[op])
   style_map = {
     'lexical': 'Lexical',
     'numerical': 'Numerical',
     '': 'Numerical',
   }
-  assert style_map.has_key(style)
+  assert (style) in style_map
   data_file.write('GpuControlList::kVersionStyle%s, ' % style_map[style])
   write_string(version1, data_file)
   data_file.write(', ')
@@ -298,7 +298,7 @@ def write_machine_model_info(entry_id, is_exception, exception_id,
 
 
 def write_os_type(os_type, data_file):
-  assert _OS_TYPE_MAP.has_key(os_type)
+  assert (os_type) in _OS_TYPE_MAP
   data_file.write('GpuControlList::%s,  // os_type\n' % _OS_TYPE_MAP[os_type])
 
 
@@ -310,7 +310,7 @@ def write_multi_gpu_category(multi_gpu_category, data_file):
     'any': 'Any',
     '': 'None',
   }
-  assert map.has_key(multi_gpu_category)
+  assert (multi_gpu_category) in map
   data_file.write(
     'GpuControlList::kMultiGpuCategory%s,  // multi_gpu_category\n' %
     map[multi_gpu_category])
@@ -324,7 +324,7 @@ def write_multi_gpu_style(multi_gpu_style, data_file):
     'amd_switchable_integrated': 'AMDSwitchableIntegrated',
     '': 'None',
   }
-  assert map.has_key(multi_gpu_style)
+  assert (multi_gpu_style) in map
   data_file.write(
     'GpuControlList::kMultiGpuStyle%s,  // multi_gpu_style\n' %
     map[multi_gpu_style])
@@ -337,7 +337,7 @@ def write_gl_type(gl_type, data_file):
     'angle': 'ANGLE',
     '': 'None',
   }
-  assert map.has_key(gl_type)
+  assert (gl_type) in map
   data_file.write('GpuControlList::kGLType%s,  // gl_type\n' % map[gl_type])
 
 
@@ -513,7 +513,7 @@ def write_gpu_series_list(entry_id, is_exception, exception_id, gpu_series_list,
       'intel_coffeelake': 'kIntelCoffeeLake',
     }
     for series in gpu_series_list:
-      assert gpu_series_map.has_key(series)
+      assert (series) in gpu_series_map
       data_helper_file.write('GpuControlList::GpuSeriesType::%s,\n' %
                              gpu_series_map[series])
     data_helper_file.write('};\n\n')
@@ -673,7 +673,7 @@ def process_json_file(json_filepath, list_tag,
     if 'os' in entry:
       os_type = entry['os']['type']
       # Check for typos in the .json data
-      if not _OS_TYPE_MAP.has_key(os_type):
+      if not (os_type) in _OS_TYPE_MAP:
         raise Exception('Unknown OS type "%s" for entry %d' %
                         (os_type, entry_id))
       if os_filter != None and os_type != os_filter:

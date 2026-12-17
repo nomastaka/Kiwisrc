@@ -148,7 +148,7 @@ class Descriptor(object):
     fields = {field.name for field in self._fields}
     required_fields = {field.name for field in self._fields if field.required}
 
-    for arg, value in kwargs.iteritems():
+    for arg, value in kwargs.items():
       if arg not in fields:
         raise TypeError('Unexpected field: {}'.format(arg))
 
@@ -287,7 +287,7 @@ class ConfigurationDescriptor(DescriptorContainer):
 
   @property
   def num_interfaces(self):
-    interface_numbers = {key[0] for key in self._interfaces.iterkeys()}
+    interface_numbers = {key[0] for key in self._interfaces.keys()}
     return len(interface_numbers)
 
   def AddInterface(self, interface):

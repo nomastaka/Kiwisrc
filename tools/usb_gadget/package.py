@@ -10,7 +10,7 @@ import argparse
 import hashlib
 import os
 import StringIO
-import urllib2
+import urllib.request as urllib2
 import zipfile
 
 

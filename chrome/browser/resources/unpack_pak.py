@@ -57,7 +57,7 @@ def Unpack(pak_path, out_path):
   assert resource_filenames
 
   # Extract packed files, while preserving directory structure.
-  for (resource_id, text) in data.resources.iteritems():
+  for (resource_id, text) in data.resources.items():
     filename = resource_filenames[resource_ids[resource_id]]
     dirname = os.path.join(out_path, os.path.dirname(filename))
     if not os.path.exists(dirname):

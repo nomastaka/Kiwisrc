@@ -26,7 +26,7 @@ def ParseJSONFile(filename):
     try:
       return json.loads(json_comment_eater.Nom(json_file.read()))
     except ValueError as e:
-      print "%s is not a valid JSON document" % filename
+      print("%s is not a valid JSON document" % filename)
       raise e
 
 
@@ -60,7 +60,7 @@ def SanityCheckCatalog(catalog):
     return all(has_no_dupes(service) for service in root["services"])
 
   return all(has_no_dupes(service["manifest"])
-             for service in catalog["services"].itervalues())
+             for service in catalog["services"].values())
 
 
 def main():
@@ -84,7 +84,7 @@ def main():
   services = {}
   for subcatalog_path in args.included_catalogs:
     subcatalog = ParseJSONFile(subcatalog_path)
-    for name, entry in subcatalog["services"].iteritems():
+    for name, entry in subcatalog["services"].items():
       AddServiceEntryToCatalog(services, name, entry)
 
   executable_overrides = {}

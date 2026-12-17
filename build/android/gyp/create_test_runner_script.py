@@ -162,7 +162,7 @@ def main(args):
         test_runner_args=str(test_runner_args),
         test_runner_path_args=str(test_runner_path_args)))
 
-  os.chmod(args.script_output_path, 0750)
+  os.chmod(args.script_output_path, 0o750)
 
   if args.depfile:
     build_utils.WriteDepfile(args.depfile, args.script_output_path)

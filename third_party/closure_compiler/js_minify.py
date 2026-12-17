@@ -33,7 +33,7 @@ def Minify(source):
         out_file=t2.name,
         closure_args=args.closure_args)
     if compile_error:
-      print compile_stderr
+      print(compile_stderr)
     t2.seek(0)
     result = t2.read()
     return result
@@ -47,4 +47,4 @@ if __name__ == '__main__':
     result = Minify(sys.stdin.read())
   finally:
     sys.stdout = orig_stdout
-    print result
+    print(result)

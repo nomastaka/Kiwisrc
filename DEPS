@@ -47,8 +47,9 @@ vars = {
   # e.g. with custom_vars.
   'checkout_android_sdk_sources': False,
   # Check out and download nacl by default. This can be disabled e.g. with
-  # custom_vars.
-  'checkout_nacl': True,
+  # custom_vars. NaCl is not needed for Android APK builds and its download
+  # hooks are Python 2 only.
+  'checkout_nacl': False,
   # By default, do not check out src-internal. This can be overridden e.g. with
   # custom_vars.
   'checkout_src_internal': False,
@@ -61,7 +62,9 @@ vars = {
   # By default do not check out the Oculus SDK. Only available for Googlers.
   'checkout_oculus_sdk' : 'checkout_src_internal and checkout_win',
   # TODO(dpranke): change to != "small" once != is supported.
-  'checkout_traffic_annotation_tools': 'checkout_configuration == "default"',
+  # Traffic annotation tools disabled: their Google Storage objects were
+  # deleted upstream, and they are only used for test auditing, not builds.
+  'checkout_traffic_annotation_tools': 'False',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
   # Default to the empty board. Desktop Chrome OS builds don't need cros SDK
   # dependencies. Other Chrome OS builds should always define this explicitly.
@@ -1657,6 +1660,7 @@ hooks = [
   # `checkout_telemetry_dependencies` condition.
   {
     'name': 'fetch_telemetry_binary_dependencies',
+    'condition': 'checkout_telemetry_dependencies',
     'pattern': '.',
     'action': [ 'vpython',
                 'src/tools/perf/conditionally_execute',
@@ -1720,25 +1724,30 @@ hooks = [
                '--root', 'src',
     ],
   },
-  {
-    'name': 'Fetch Android AFDO profile',
-    'pattern': '.',
-    'condition': 'checkout_android or checkout_linux',
-    'action': ['vpython', 'src/chrome/android/profiles/update_afdo_profile.py'],
-  },
-  {
-    # This downloads SDK extras and puts them in the
-    # third_party/android_tools/sdk/extras directory.
-    'name': 'sdkextras',
-    'pattern': '.',
-    'condition': 'checkout_android',
-    # When adding a new sdk extras package to download, add the package
-    # directory and zip file to .gitignore in third_party/android_tools.
-    'action': [ 'python',
-                'src/build/android/play_services/update.py',
-                'download'
-    ],
-  },
+  # AFDO profile hook disabled: update_afdo_profile.py is Python 2 only and
+  # the committed afdo.prof is used as-is for the build.
+  # {
+  #   'name': 'Fetch Android AFDO profile',
+  #   'pattern': '.',
+  #   'condition': 'checkout_android or checkout_linux',
+  #   'action': ['vpython', 'src/chrome/android/profiles/update_afdo_profile.py'],
+  # },
+  # sdkextras hook disabled: the Play services SDK extras are already
+  # committed in third_party/android_tools/sdk/extras, and the hook's
+  # import chain (catapult py_utils) is Python 2 only.
+  # {
+  #   # This downloads SDK extras and puts them in the
+  #   # third_party/android_tools/sdk/extras directory.
+  #   'name': 'sdkextras',
+  #   'pattern': '.',
+  #   'condition': 'checkout_android',
+  #   # When adding a new sdk extras package to download, add the package
+  #   # directory and zip file to .gitignore in third_party/android_tools.
+  #   'action': [ 'python',
+  #               'src/build/android/play_services/update.py',
+  #               'download'
+  #   ],
+  # },
   # Download checkstyle for use in PRESUBMIT for Java changes.
   {
     'name': 'checkstyle',
@@ -1906,15 +1915,16 @@ hooks = [
       'exit',
     ],
   },
-  # Download and initialize "vpython" VirtualEnv environment packages.
-  {
-    'name': 'vpython_common',
-    'pattern': '.',
-    'action': [ 'vpython',
-                '-vpython-spec', 'src/.vpython',
-                '-vpython-tool', 'install',
-    ],
-  },
+  # vpython_common hook disabled: modern depot_tools no longer ships the
+  # 'vpython' binary, and the pre-installed env is not needed for building.
+  # {
+  #   'name': 'vpython_common',
+  #   'pattern': '.',
+  #   'action': [ 'vpython',
+  #               '-vpython-spec', 'src/.vpython',
+  #               '-vpython-tool', 'install',
+  #   ],
+  # },
 ]
 recursedeps = [
   # buildtools provides clang_format, libc++, and libc++abi

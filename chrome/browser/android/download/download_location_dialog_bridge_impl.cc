@@ -32,8 +32,12 @@ void DownloadLocationDialogBridgeImpl::ShowDialog(
     const base::FilePath& suggested_path,
     download::DownloadItem* download,
     LocationCallback location_callback) {
-  if (!native_window)
+  if (!native_window) {
+    LOG(INFO) << "[Kiwi] DownloadLocationDialogBridgeImpl::ShowDialog - no native window";
+    std::move(location_callback)
+        .Run(DownloadLocationDialogResult::DUPLICATE_DIALOG, suggested_path);
     return;
+  }
 
   LOG(INFO) << "[Kiwi] Calling DownloadLocationDialogBridgeImpl::ShowDialog";
   UMA_HISTOGRAM_ENUMERATION("MobileDownload.Location.Dialog.Type", dialog_type);

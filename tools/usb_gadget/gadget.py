@@ -266,8 +266,8 @@ class Gadget(object):
         desc_index = value & 0xff
         desc_lang = index
 
-        print 'GetDescriptor(recipient={}, type={}, index={}, lang={})'.format(
-            recipient, desc_type, desc_index, desc_lang)
+        print('GetDescriptor(recipient={}, type={}, index={}, lang={})'.format(
+            recipient, desc_type, desc_index, desc_lang))
 
         return self.GetDescriptor(recipient, desc_type, desc_index, desc_lang,
                                   length)
@@ -425,7 +425,7 @@ class Gadget(object):
       length = 2 + len(self._strings) * 2
       header = struct.pack('<BB', length, usb_constants.DescriptorType.STRING)
       lang_codes = [struct.pack('<H', lang)
-                    for lang in self._strings.iterkeys()]
+                    for lang in self._strings.keys()]
       buf = header + ''.join(lang_codes)
       assert len(buf) == length
       return buf[:length]
@@ -479,7 +479,7 @@ class Gadget(object):
       return header[:length]
 
     buf = header
-    for interface in xrange(max_interface + 1):
+    for interface in range(max_interface + 1):
       compat_id, sub_compat_id = self._ms_compat_ids.get(interface, ('', ''))
       buf += struct.pack('<BB8s8sxxxxxx',
                          interface, 0x01, compat_id, sub_compat_id)
@@ -519,7 +519,7 @@ class Gadget(object):
     Returns:
       True on success, None on error to stall the pipe.
     """
-    print 'SetConfiguration({})'.format(index)
+    print('SetConfiguration({})'.format(index))
 
     for endpoint_addrs in self._active_endpoints.values():
       for endpoint_addr in endpoint_addrs:
@@ -559,7 +559,7 @@ class Gadget(object):
     Returns:
       True on success, None on error to stall the pipe.
     """
-    print 'SetInterface({}, {})'.format(interface, alt_setting)
+    print('SetInterface({}, {})'.format(interface, alt_setting))
 
     config_desc = self.GetConfigurationDescriptor()
     interface_desc = None

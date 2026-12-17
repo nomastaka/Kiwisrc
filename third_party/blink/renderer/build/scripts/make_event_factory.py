@@ -117,7 +117,7 @@ class EventFactoryWriter(json5_generator.Writer):
         }
 
     def _fatal(self, message):
-        print 'FATAL ERROR: ' + message
+        print('FATAL ERROR: ' + message)
         exit(1)
 
     def _headers_header_include_path(self, entry):

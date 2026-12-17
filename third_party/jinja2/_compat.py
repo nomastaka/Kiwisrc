@@ -53,9 +53,9 @@ else:
     string_types = (str, unicode)
     integer_types = (int, long)
 
-    iterkeys = lambda d: d.iterkeys()
-    itervalues = lambda d: d.itervalues()
-    iteritems = lambda d: d.iteritems()
+    iterkeys = lambda d: d.keys()
+    itervalues = lambda d: d.values()
+    iteritems = lambda d: d.items()
 
     import cPickle as pickle
     from cStringIO import StringIO as BytesIO, StringIO

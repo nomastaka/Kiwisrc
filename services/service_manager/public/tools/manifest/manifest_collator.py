@@ -38,12 +38,12 @@ def ParseJSONFile(filename):
     try:
       return json.loads(json_comment_eater.Nom(json_file.read()))
     except ValueError as e:
-      print "%s is not a valid JSON document" % filename
+      print("%s is not a valid JSON document" % filename)
       raise e
 
 
 def MergeDicts(left, right):
-  for k, v in right.iteritems():
+  for k, v in right.items():
     if k not in left:
       left[k] = v
     else:

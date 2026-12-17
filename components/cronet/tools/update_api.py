@@ -44,7 +44,7 @@ def generate_api(api_jar, output_filename):
   api_jar_path = os.path.abspath(api_jar)
   os.chdir(temp_dir)
   if os.system('jar xf %s' % api_jar_path):
-    print 'ERROR: jar failed on ' + api_jar
+    print('ERROR: jar failed on ' + api_jar)
     return False
   os.chdir(old_cwd)
   shutil.rmtree(os.path.join(temp_dir, 'META-INF'))
@@ -59,7 +59,7 @@ def generate_api(api_jar, output_filename):
   javap_cmd = ('javap -protected %s >> %s' % (' '.join(api_class_files),
       output_filename)).replace('$', '\\$')
   if os.system(javap_cmd):
-    print 'ERROR: javap command failed: ' + javap_cmd
+    print('ERROR: javap command failed: ' + javap_cmd)
     return False
   shutil.rmtree(temp_dir)
 
@@ -110,14 +110,14 @@ def check_api_update(old_api, new_api):
       while True:
         new_line = new_api_file.readline()
         if seen_stamp:
-          print 'ERROR: Stamp is not the last line.'
+          print('ERROR: Stamp is not the last line.')
           return False
         if new_line.startswith('Stamp: ') and old_line.startswith('Stamp: '):
           if old_line != 'Stamp: %s\n' % old_hash.hexdigest():
-            print 'ERROR: Prior api.txt not stamped by update_api.py'
+            print('ERROR: Prior api.txt not stamped by update_api.py')
             return False
           if new_line != 'Stamp: %s\n' % new_hash.hexdigest():
-            print 'ERROR: New api.txt not stamped by update_api.py'
+            print('ERROR: New api.txt not stamped by update_api.py')
             return False
           seen_stamp = True
           break
@@ -126,15 +126,15 @@ def check_api_update(old_api, new_api):
           break
         if not new_line:
           if old_line.startswith('Stamp: '):
-            print 'ERROR: New api.txt not stamped by update_api.py'
+            print('ERROR: New api.txt not stamped by update_api.py')
           else:
-            print 'ERROR: This API was modified or removed:'
-            print '           ' + old_line
-            print '       Cronet API methods and classes cannot be modified.'
+            print('ERROR: This API was modified or removed:')
+            print('           ' + old_line)
+            print('       Cronet API methods and classes cannot be modified.')
           return False
       old_hash.update(old_line)
   if not seen_stamp:
-    print 'ERROR: api.txt not stamped by update_api.py.'
+    print('ERROR: api.txt not stamped by update_api.py.')
     return False
   return True
 

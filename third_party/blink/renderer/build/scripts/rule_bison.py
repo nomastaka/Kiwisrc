@@ -74,7 +74,7 @@ outputHTries = [
 for outputHTry in outputHTries:
     try:
         os.unlink(outputHTry)
-    except OSError, e:
+    except OSError as e:
         if e.errno != errno.ENOENT:
             raise
 
@@ -90,7 +90,7 @@ for outputHTry in outputHTries:
         os.stat(outputHTry)
         outputHTmp = outputHTry
         break
-    except OSError, e:
+    except OSError as e:
         if e.errno != errno.ENOENT:
             raise
 
@@ -106,8 +106,8 @@ os.unlink(outputHTmp)
 outputH = os.path.join(outputDir, inputRoot + '.h')
 
 outputHFile = open(outputH, 'w')
-print >>outputHFile, '#ifndef %sH' % inputRoot
-print >>outputHFile, '#define %sH' % inputRoot
-print >>outputHFile, outputHContents
-print >>outputHFile, '#endif'
+print('#ifndef %sH' % inputRoot, file=outputHFile)
+print('#define %sH' % inputRoot, file=outputHFile)
+print(outputHContents, file=outputHFile)
+print('#endif', file=outputHFile)
 outputHFile.close()

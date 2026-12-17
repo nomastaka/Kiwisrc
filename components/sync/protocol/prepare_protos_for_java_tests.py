@@ -30,7 +30,7 @@ def main():
 
   options, args = parser.parse_args()
   if not options.output_dir:
-    print 'output_dir not specified.'
+    print('output_dir not specified.')
     return 1
 
   # Map of original base file names to their contents.
@@ -40,7 +40,7 @@ def main():
       base_name = os.path.basename(original_proto_file)
       original_proto_contents[base_name] = original_file.read()
 
-  for file_name, original_contents in original_proto_contents.iteritems():
+  for file_name, original_contents in original_proto_contents.items():
     new_contents = ConvertProtoFileContents(original_contents)
     with open(os.path.join(options.output_dir, file_name), 'w') as new_file:
       new_file.write(new_contents)

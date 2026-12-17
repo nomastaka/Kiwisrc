@@ -14,7 +14,7 @@ import errno
 import glob
 import optparse
 import os
-import Queue
+import queue
 import re
 import shutil
 import subprocess
@@ -52,7 +52,7 @@ def GetDumpSymsBinary(build_dir=None):
   DUMP_SYMS = 'dump_syms'
   dump_syms_bin = os.path.join(os.path.expanduser(build_dir), DUMP_SYMS)
   if not os.access(dump_syms_bin, os.X_OK):
-    print 'Cannot find %s.' % dump_syms_bin
+    print('Cannot find %s.' % dump_syms_bin)
     return None
 
   return dump_syms_bin
@@ -83,7 +83,7 @@ def GetSharedLibraryDependenciesLinux(binary):
 
   This implementation assumes that we're running on a Linux system."""
   ldd = GetCommandOutput(['ldd', binary])
-  lib_re = re.compile('\t.* => (.+) \(.*\)$')
+  lib_re = re.compile(r'\t.* => (.+) \(.*\)$')
   result = []
   for line in ldd.splitlines():
     m = lib_re.match(line)
@@ -118,7 +118,7 @@ def GetDeveloperDirMac():
   for path in candidate_paths:
     if os.path.exists(path):
       return path
-  print 'WARNING: no value found for DEVELOPER_DIR. Some commands may fail.'
+  print('WARNING: no value found for DEVELOPER_DIR. Some commands may fail.')
 
 
 def GetSharedLibraryDependenciesMac(binary, exe_path):
@@ -134,11 +134,11 @@ def GetSharedLibraryDependenciesMac(binary, exe_path):
   rpaths = []
   for idx, line in enumerate(otool):
     if line.find('cmd LC_RPATH') != -1:
-      m = re.match(' *path (.*) \(offset .*\)$', otool[idx+2])
+      m = re.match(r' *path (.*) \(offset .*\)$', otool[idx+2])
       rpaths.append(m.group(1))
 
   otool = GetCommandOutput(['otool', '-L', binary], env=env).splitlines()
-  lib_re = re.compile('\t(.*) \(compatibility .*\)$')
+  lib_re = re.compile(r'\t(.*) \(compatibility .*\)$')
   deps = []
   for line in otool:
     m = lib_re.match(line)
@@ -157,7 +157,7 @@ def GetSharedLibraryDependencies(options, binary, exe_path):
   elif sys.platform == 'darwin':
     deps = GetSharedLibraryDependenciesMac(binary, exe_path)
   else:
-    print "Platform not supported."
+    print("Platform not supported.")
     sys.exit(1)
 
   result = []
@@ -191,7 +191,7 @@ def GetBinaryInfoFromHeaderInfo(header_info):
 def GenerateSymbols(options, binaries):
   """Dumps the symbols of binary and places them in the given directory."""
 
-  queue = Queue.Queue()
+  queue = queue.Queue()
   print_lock = threading.Lock()
 
   def _Worker():
@@ -240,22 +240,22 @@ def GenerateSymbols(options, binaries):
       if not should_dump_syms:
         if options.verbose:
           with print_lock:
-            print "Skipping %s (%s)" % (binary, reason)
+            print("Skipping %s (%s)" % (binary, reason))
         queue.task_done()
         continue
 
       if options.verbose:
         with print_lock:
-          print "Generating symbols for %s" % binary
+          print("Generating symbols for %s" % binary)
 
       mkdir_p(os.path.dirname(output_path))
       try:
         with open(output_path, 'wb') as f:
           subprocess.check_call([dump_syms, '-r', binary], stdout=f)
-      except Exception, e:
+      except Exception as e:
         # Not much we can do about this.
         with print_lock:
-          print e
+          print(e)
 
       queue.task_done()
 
@@ -289,19 +289,19 @@ def main():
   (options, _) = parser.parse_args()
 
   if not options.symbols_dir:
-    print "Required option --symbols-dir missing."
+    print("Required option --symbols-dir missing.")
     return 1
 
   if not options.build_dir:
-    print "Required option --build-dir missing."
+    print("Required option --build-dir missing.")
     return 1
 
   if not options.binary:
-    print "Required option --binary missing."
+    print("Required option --binary missing.")
     return 1
 
   if not os.access(options.binary, os.X_OK):
-    print "Cannot find %s." % options.binary
+    print("Cannot find %s." % options.binary)
     return 1
 
   if options.clear:
