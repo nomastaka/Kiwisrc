@@ -15,6 +15,9 @@ jobs:
   build:
     # The type of runner that the job will run on
     runs-on: ubuntu-22.04
+    defaults:
+      run:
+        working-directory: ./src
 
     strategy:
       fail-fast: false
@@ -47,6 +50,8 @@ jobs:
 
       - name: Checking-out source-code in $GITHUB_WORKSPACE
         uses: actions/checkout@v4
+        with:
+          path: ./src
 
       - name: Creating secondary disk folder on /dev/disk/azure/resource-part1 (SSD)
         run: |
@@ -57,7 +62,7 @@ jobs:
       - name: On SSD - Creating symlink on /dev/disk/azure/root-part1 pointing to /dev/disk/azure/resource-part1
         run: |
           sudo ln -s /extended_data /mnt/secondary_disk
-          sudo ln -s /mnt/secondary_disk $GITHUB_WORKSPACE/
+          sudo ln -s /mnt/secondary_disk "$GITHUB_WORKSPACE/src/"
 
       # or alternatively, to work on the main partition
       # - name: On HDD - Creating symlink on /dev/disk/azure/root-part1 pointing to /dev/disk/azure/resource-part1
@@ -72,11 +77,11 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: kiwibrowser/dependencies
-          path: ./secondary_disk/.cipd 
+          path: ./src/secondary_disk/.cipd
 
       - name: Linking .cipd in the proper path and copying .gclient and .gclient_entries
         run: |
-          ln -s $GITHUB_WORKSPACE/./secondary_disk/.cipd ..
+          ln -s "$GITHUB_WORKSPACE/src/secondary_disk/.cipd" ..
           cp ../.cipd/.gclient ..
           cp ../.cipd/.gclient_entries ..
 
