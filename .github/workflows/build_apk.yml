@@ -136,7 +136,7 @@ jobs:
         run: cat secondary_disk/out/android_${{ matrix.platform }}/args.gn
 
       - name: Downloading depot_tools
-        working-directory: ./secondary_disk
+        working-directory: ./src/secondary_disk
         run: git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
 
       - name: Adding depot_tools to path
