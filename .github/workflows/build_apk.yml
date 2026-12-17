@@ -142,6 +142,15 @@ jobs:
       - name: Adding depot_tools to path
         run: echo "$GITHUB_WORKSPACE/src/secondary_disk/depot_tools" >> "$GITHUB_PATH"
 
+      - name: Using the source-pinned Python runtime for legacy hooks
+        run: |
+          mkdir -p "$RUNNER_TEMP/legacy-python"
+          printf '#!/bin/sh\nexec "%s" "$@"\n' \
+            "$GITHUB_WORKSPACE/src/secondary_disk/depot_tools/vpython" \
+            > "$RUNNER_TEMP/legacy-python/python"
+          chmod +x "$RUNNER_TEMP/legacy-python/python"
+          echo "$RUNNER_TEMP/legacy-python" >> "$GITHUB_PATH"
+
       - name: Setting environment variables
         run: |
           echo "CC=ccache clang -Qunused-arguments" >> "$GITHUB_ENV"
