@@ -1658,6 +1658,7 @@ hooks = [
   # `checkout_telemetry_dependencies` condition.
   {
     'name': 'fetch_telemetry_binary_dependencies',
+    'condition': 'checkout_telemetry_dependencies',
     'pattern': '.',
     'action': [ 'vpython',
                 'src/tools/perf/conditionally_execute',
@@ -1721,12 +1722,14 @@ hooks = [
                '--root', 'src',
     ],
   },
-  {
-    'name': 'Fetch Android AFDO profile',
-    'pattern': '.',
-    'condition': 'checkout_android or checkout_linux',
-    'action': ['vpython', 'src/chrome/android/profiles/update_afdo_profile.py'],
-  },
+  # AFDO profile hook disabled: update_afdo_profile.py is Python 2 only and
+  # the committed afdo.prof is used as-is for the build.
+  # {
+  #   'name': 'Fetch Android AFDO profile',
+  #   'pattern': '.',
+  #   'condition': 'checkout_android or checkout_linux',
+  #   'action': ['vpython', 'src/chrome/android/profiles/update_afdo_profile.py'],
+  # },
   {
     # This downloads SDK extras and puts them in the
     # third_party/android_tools/sdk/extras directory.
@@ -1907,15 +1910,16 @@ hooks = [
       'exit',
     ],
   },
-  # Download and initialize "vpython" VirtualEnv environment packages.
-  {
-    'name': 'vpython_common',
-    'pattern': '.',
-    'action': [ 'vpython',
-                '-vpython-spec', 'src/.vpython',
-                '-vpython-tool', 'install',
-    ],
-  },
+  # vpython_common hook disabled: modern depot_tools no longer ships the
+  # 'vpython' binary, and the pre-installed env is not needed for building.
+  # {
+  #   'name': 'vpython_common',
+  #   'pattern': '.',
+  #   'action': [ 'vpython',
+  #               '-vpython-spec', 'src/.vpython',
+  #               '-vpython-tool', 'install',
+  #   ],
+  # },
 ]
 recursedeps = [
   # buildtools provides clang_format, libc++, and libc++abi
