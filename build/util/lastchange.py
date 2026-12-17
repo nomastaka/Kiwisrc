@@ -211,7 +211,7 @@ def main(argv=None):
     revision_string = version_info.revision_id
 
   if opts.print_only:
-    print revision_string
+    print(revision_string)
   else:
     contents = "LASTCHANGE=%s\n" % revision_string
     if not out_file and not opts.header:
