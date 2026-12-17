@@ -37,6 +37,11 @@ jobs:
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
+      - name: Checking-out source-code in $GITHUB_WORKSPACE
+        uses: actions/checkout@v4
+        with:
+          path: ./src
+
       - name: Initializing build
         run: echo Initializing build for platform ${{ matrix.platform }}
 
@@ -47,11 +52,6 @@ jobs:
 
       - name: Reclaiming disk space on / by removing .NET framework and unused dependencies
         run: sudo rm -rf /usr/share/dotnet /imagegeneration
-
-      - name: Checking-out source-code in $GITHUB_WORKSPACE
-        uses: actions/checkout@v4
-        with:
-          path: ./src
 
       - name: Creating secondary disk folder on /dev/disk/azure/resource-part1 (SSD)
         run: |
