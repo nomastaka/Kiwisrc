@@ -837,6 +837,14 @@ void ChromeDownloadManagerDelegate::RequestConfirmation(
                   suggested_path);
      return;
   }
+#if defined(OS_ANDROID)
+  if (!web_contents->GetTopLevelNativeWindow()) {
+     LOG(INFO) << "[Kiwi] no native window - Continuing without confirmation";
+     callback.Run(DownloadConfirmationResult::CONTINUE_WITHOUT_CONFIRMATION,
+                  suggested_path);
+     return;
+  }
+#endif
   bool shownWithAdm = false;
   if (location_dialog_bridge_) {
       gfx::NativeWindow native_window = web_contents->GetTopLevelNativeWindow();
