@@ -388,7 +388,7 @@ def _CheckLicenseAgreement(expected_license_path, actual_license_path,
     # out.
     # Note: text contains *escaped* new lines, so we split by '\\n', not '\n'.
     for license_part in license_file.read().split('\\n'):
-      print license_part
+      print(license_part)
       sys.stdout.flush()
 
   # Need to put the prompt on a separate line otherwise the gclient hook buffer
