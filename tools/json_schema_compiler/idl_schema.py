@@ -432,7 +432,7 @@ class Namespace(object):
           # Properties are given as key-value pairs, but IDL will parse
           # it as a list. Convert back to key-value pairs.
           prop_name = prop.pop('name')
-          assert not self.properties.has_key(prop_name), (
+          assert not (prop_name) in self.properties, (
                  'Property "%s" cannot be specified more than once.' %
                  prop_name)
           self.properties[prop_name] = prop
@@ -564,12 +564,12 @@ def Main():
   if len(sys.argv) > 1:
     for filename in sys.argv[1:]:
       schema = Load(filename)
-      print json.dumps(schema, indent=2)
+      print(json.dumps(schema, indent=2))
   else:
     contents = sys.stdin.read()
     idl = idl_parser.IDLParser().ParseData(contents, '<stdin>')
     schema = IDLSchema(idl).process()
-    print json.dumps(schema, indent=2)
+    print(json.dumps(schema, indent=2))
 
 
 if __name__ == '__main__':

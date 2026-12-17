@@ -113,12 +113,12 @@ class HidCompositeFeature(composite_gadget.CompositeFeature):
 
   def Connected(self, gadget):
     super(HidCompositeFeature, self).Connected(gadget)
-    for report_id, feature in self._features.iteritems():
+    for report_id, feature in self._features.items():
       feature.Connected(self, report_id)
 
   def Disconnected(self):
     super(HidCompositeFeature, self).Disconnected()
-    for feature in self._features.itervalues():
+    for feature in self._features.values():
       feature.Disconnected()
 
   def StandardControlRead(self, recipient, request, value, index, length):

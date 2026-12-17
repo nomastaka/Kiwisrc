@@ -332,7 +332,7 @@ class StringRcMaker(object):
     # Start with the strings that apply to all brands.
     string_id_set = set(STRING_IDS)
     # Add in the strings for the current brand.
-    for string_id, brands in MODE_SPECIFIC_STRINGS.iteritems():
+    for string_id, brands in MODE_SPECIFIC_STRINGS.items():
       brand_strings = brands.get(self.brand)
       if not brand_strings:
         raise exceptions.RuntimeError(
@@ -382,7 +382,7 @@ class StringRcMaker(object):
     # Manually put the source strings as en-US in the list of translated
     # strings.
     translated_strings = []
-    for string_id, message_text in source_strings.iteritems():
+    for string_id, message_text in source_strings.items():
       translated_strings.append(self.__TranslationData(string_id,
                                                        'EN_US',
                                                        message_text))
@@ -392,7 +392,7 @@ class StringRcMaker(object):
     # message text; hence the message id is mapped to a list of string ids
     # instead of a single value.
     translation_ids = {}
-    for (string_id, message_text) in source_strings.iteritems():
+    for (string_id, message_text) in source_strings.items():
       message_id = tclib.GenerateMessageId(message_text)
       translation_ids.setdefault(message_id, []).append(string_id);
 
@@ -402,7 +402,7 @@ class StringRcMaker(object):
     sax_parser.setContentHandler(xtb_handler)
     for xtb_filename in xtb_files:
       sax_parser.parse(xtb_filename)
-      for string_id, message_text in source_strings.iteritems():
+      for string_id, message_text in source_strings.items():
         translated_string = xtb_handler.translations.get(string_id,
                                                          message_text)
         translated_strings.append(self.__TranslationData(string_id,
@@ -470,7 +470,7 @@ class StringRcMaker(object):
       resource_id += 1
 
     # Handle mode-specific strings.
-    for string_id, brands in MODE_SPECIFIC_STRINGS.iteritems():
+    for string_id, brands in MODE_SPECIFIC_STRINGS.items():
       # Populate the DO_MODE_STRINGS macro.
       brand_strings = brands.get(self.brand)
       if not brand_strings:
@@ -510,7 +510,7 @@ def ParseCommandLine():
 
   parser = argparse.ArgumentParser(
     description='Generate .h and .rc files for installer strings.')
-  brands = [b for b in MODE_SPECIFIC_STRINGS.itervalues().next().iterkeys()]
+  brands = [b for b in MODE_SPECIFIC_STRINGS.values().next().keys()]
   parser.add_argument('-b',
                       choices=brands,
                       required=True,

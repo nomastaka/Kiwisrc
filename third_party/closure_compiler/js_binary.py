@@ -95,7 +95,7 @@ def main():
 
   returncode, errors = compile2.Checker().run_jar(args.compiler, compiler_args)
   if returncode != 0:
-    print errors
+    print(errors)
 
   return returncode
 

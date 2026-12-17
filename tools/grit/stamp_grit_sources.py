@@ -39,7 +39,7 @@ def WriteStampFile(stamp_file):
 
 def main(argv):
   if len(argv) != 4:
-    print "Error: expecting 3 args."
+    print("Error: expecting 3 args.")
     return 1
 
   grit_root_dir = sys.argv[1]

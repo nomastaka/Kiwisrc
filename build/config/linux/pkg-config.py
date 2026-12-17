@@ -54,7 +54,7 @@ def SetConfigPath(options):
   # Compute the library path name based on the architecture.
   arch = options.arch
   if sysroot and not arch:
-    print "You must specify an architecture via -a if using a sysroot."
+    print("You must specify an architecture via -a if using a sysroot.")
     sys.exit(1)
 
   libdir = sysroot + '/usr/' + options.system_libdir + '/pkgconfig'
@@ -77,8 +77,8 @@ def GetPkgConfigPrefixToStrip(options, args):
   # To support this correctly, it's necessary to extract the prefix to strip
   # from pkg-config's |prefix| variable.
   prefix = subprocess.check_output([options.pkg_config,
-      "--variable=prefix"] + args, env=os.environ)
-  if prefix[-4] == '/usr':
+      "--variable=prefix"] + args, env=os.environ).decode().strip()
+  if prefix[-4:] == '/usr':
     return prefix[4:]
   return prefix
 
@@ -108,7 +108,7 @@ def main():
   # success. This allows us to "kind of emulate" a Linux build from other
   # platforms.
   if "linux" not in sys.platform:
-    print "[[],[],[],[],[]]"
+    print("[[],[],[],[],[]]")
     return 0
 
   parser = OptionParser()
@@ -146,9 +146,9 @@ def main():
     if not subprocess.call([options.pkg_config,
                             "--atleast-version=" + options.atleast_version] +
                             args):
-      print "true"
+      print("true")
     else:
-      print "false"
+      print("false")
     return 0
 
   if options.libdir:
@@ -156,9 +156,9 @@ def main():
     if options.debug:
       sys.stderr.write('Running: %s\n' % cmd)
     try:
-      libdir = subprocess.check_output(cmd)
+      libdir = subprocess.check_output(cmd).decode()
     except:
-      print "Error from pkg-config."
+      print("Error from pkg-config.")
       return 1
     sys.stdout.write(libdir.strip())
     return 0
@@ -168,9 +168,9 @@ def main():
     if options.debug:
       sys.stderr.write('Running: %s\n' % cmd)
     try:
-      dridriverdir = subprocess.check_output(cmd)
+      dridriverdir = subprocess.check_output(cmd).decode()
     except:
-      print "Error from pkg-config."
+      print("Error from pkg-config.")
       return 1
     sys.stdout.write(dridriverdir.strip())
     return
@@ -180,7 +180,7 @@ def main():
     sys.stderr.write('Running: %s\n' % ' '.join(cmd))
 
   try:
-    flag_string = subprocess.check_output(cmd)
+    flag_string = subprocess.check_output(cmd).decode()
   except:
     sys.stderr.write('Could not run pkg-config.\n')
     return 1
@@ -224,7 +224,7 @@ def main():
   # Output a GN array, the first one is the cflags, the second are the libs. The
   # JSON formatter prints GN compatible lists when everything is a list of
   # strings.
-  print json.dumps([includes, cflags, libs, lib_dirs, ldflags])
+  print(json.dumps([includes, cflags, libs, lib_dirs, ldflags]))
   return 0
 
 

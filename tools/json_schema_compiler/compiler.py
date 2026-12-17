@@ -211,4 +211,4 @@ if __name__ == '__main__':
                           opts.namespace, opts.bundle_name, opts.impl_dir,
                           include_rules)
   if not opts.destdir:
-    print result
+    print(result)

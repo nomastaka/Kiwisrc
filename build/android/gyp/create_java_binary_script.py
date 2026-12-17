@@ -106,7 +106,7 @@ def main(argv):
       extra_program_args=repr(extra_program_args),
       noverify_flag=noverify_flag))
 
-  os.chmod(options.output, 0750)
+  os.chmod(options.output, 0o750)
 
   if options.depfile:
     build_utils.WriteDepfile(options.depfile, options.output)

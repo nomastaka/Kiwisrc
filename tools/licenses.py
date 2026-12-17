@@ -378,7 +378,7 @@ def ParseDir(path, root, require_license_file=True, optional_keys=None):
 
     # Check that all expected metadata is present.
     errors = []
-    for key, value in metadata.iteritems():
+    for key, value in metadata.items():
         if not value:
             errors.append("couldn't find '" + key + "' line "
                           "in README.chromium or licences.py "
@@ -546,12 +546,12 @@ def ScanThirdPartyDirs(root=None):
     for path in sorted(third_party_dirs):
         try:
             metadata = ParseDir(path, root)
-        except LicenseError, e:
+        except LicenseError as e:
             errors.append((path, e.args[0]))
             continue
 
     for path, error in sorted(errors):
-        print path + ": " + error
+        print(path + ": " + error)
 
     return len(errors) == 0
 
@@ -652,7 +652,7 @@ def GenerateCredits(
         with open(output_file, 'w') as output:
           output.write(template_contents)
     else:
-      print template_contents
+      print(template_contents)
 
     if depfile:
       assert output_file
@@ -712,7 +712,7 @@ def GenerateLicenseFile(output_file, gn_out_dir, gn_target):
         with open(output_file, 'w') as output:
             output.write(content_text)
     else:
-        print content_text
+        print(content_text)
 
     return True
 
@@ -748,7 +748,7 @@ def main():
                 args.output_file, args.gn_out_dir, args.gn_target):
             return 1
     else:
-        print __doc__
+        print(__doc__)
         return 1
 
 

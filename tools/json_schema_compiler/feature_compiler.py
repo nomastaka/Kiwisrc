@@ -543,7 +543,7 @@ class Feature(object):
     for key in parsed_json.keys():
       if key not in FEATURE_GRAMMAR:
         self._AddKeyError(key, 'Unrecognized key')
-    for key, key_grammar in FEATURE_GRAMMAR.iteritems():
+    for key, key_grammar in FEATURE_GRAMMAR.items():
       self._ParseKey(key, parsed_json, shared_values, key_grammar)
 
   def Validate(self, feature_type, shared_values):

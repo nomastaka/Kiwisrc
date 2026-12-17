@@ -535,13 +535,13 @@ def main():
   opts, args = parser.parse_args()
 
   if not opts.output:
-    print >> sys.stderr, "--output argument required"
+    print("--output argument required", file=sys.stderr)
     return 1
 
   if opts.gypi_file:
     # .gypi-style input.
     if not opts.gypi_relative_to:
-      print >> sys.stderr, "--gypi-relative-to is required with --gypi-file"
+      print("--gypi-relative-to is required with --gypi-file", file=sys.stderr)
       return 1
     json_files = read_json_files_from_gypi(opts.gypi_file)
     json_files = [ os.path.join(opts.gypi_relative_to, f) for f in json_files ]
@@ -550,7 +550,7 @@ def main():
     # Regular file list input.
     json_files = read_json_files_from_file(opts.file_list)
   else:
-    print >> sys.stderr, "Either --file-list or --gypi-file is required."
+    print("Either --file-list or --gypi-file is required.", file=sys.stderr)
     return 1
 
   cpp_code = CC_HEADER
@@ -561,18 +561,18 @@ def main():
       json_text = f.read()
     try:
       config = json.loads(json_text)
-    except ValueError, e:
-      print >> sys.stderr, "%s: error parsing JSON: %s" % (json_file, e)
+    except ValueError as e:
+      print("%s: error parsing JSON: %s" % (json_file, e), file=sys.stderr)
       found_invalid_config = True
       continue
     if 'origin' not in config:
-      print >> sys.stderr, '%s: no origin found' % json_file
+      print('%s: no origin found' % json_file, file=sys.stderr)
       found_invalid_config = True
       continue
     origin = config['origin']
     if not origin_is_whitelisted(origin):
-      print >> sys.stderr, ('%s: origin "%s" not in whitelist' %
-                            (json_file, origin))
+      print('%s: origin "%s" not in whitelist' % (json_file, origin),
+            file=sys.stderr)
       found_invalid_config = True
       continue
 

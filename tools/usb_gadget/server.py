@@ -11,7 +11,7 @@ import re
 import subprocess
 import sys
 import time
-import urllib2
+import urllib.request as urllib2
 
 from tornado import httpserver
 from tornado import ioloop
@@ -83,7 +83,7 @@ class UpdateHandler(web.RequestHandler):
     if claimed_by is not None:
       args.extend(['--start-claimed', claimed_by])
 
-    print 'Reloading with version {}...'.format(md5sum)
+    print('Reloading with version {}...'.format(md5sum))
 
     global http_server
     if chip.IsConfigured():

@@ -25,7 +25,7 @@ def _RepackMain(args):
 def _ExtractMain(args):
   pak = data_pack.ReadDataPack(args.pak_file)
 
-  for resource_id, payload in pak.resources.iteritems():
+  for resource_id, payload in pak.resources.items():
     path = os.path.join(args.output_dir, str(resource_id))
     with open(path, 'w') as f:
       f.write(payload)
@@ -72,7 +72,7 @@ def _PrintMain(args):
     desc = '<data>'
     if try_decode:
       try:
-        desc = unicode(data, encoding)
+        desc = data.decode(encoding)
         if len(desc) > 60:
           desc = desc[:60] + u'...'
         desc = desc.replace('\n', '\\n')
