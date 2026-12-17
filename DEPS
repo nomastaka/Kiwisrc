@@ -47,8 +47,9 @@ vars = {
   # e.g. with custom_vars.
   'checkout_android_sdk_sources': False,
   # Check out and download nacl by default. This can be disabled e.g. with
-  # custom_vars.
-  'checkout_nacl': True,
+  # custom_vars. NaCl is not needed for Android APK builds and its download
+  # hooks are Python 2 only.
+  'checkout_nacl': False,
   # By default, do not check out src-internal. This can be overridden e.g. with
   # custom_vars.
   'checkout_src_internal': False,
