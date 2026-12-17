@@ -62,7 +62,9 @@ vars = {
   # By default do not check out the Oculus SDK. Only available for Googlers.
   'checkout_oculus_sdk' : 'checkout_src_internal and checkout_win',
   # TODO(dpranke): change to != "small" once != is supported.
-  'checkout_traffic_annotation_tools': 'checkout_configuration == "default"',
+  # Traffic annotation tools disabled: their Google Storage objects were
+  # deleted upstream, and they are only used for test auditing, not builds.
+  'checkout_traffic_annotation_tools': 'False',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
   # Default to the empty board. Desktop Chrome OS builds don't need cros SDK
   # dependencies. Other Chrome OS builds should always define this explicitly.
