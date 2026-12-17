@@ -140,7 +140,7 @@ jobs:
         run: git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
 
       - name: Adding depot_tools to path
-        run: echo "$GITHUB_WORKSPACE/secondary_disk/depot_tools" >> "$GITHUB_PATH"
+        run: echo "$GITHUB_WORKSPACE/src/secondary_disk/depot_tools" >> "$GITHUB_PATH"
 
       - name: Setting environment variables
         run: |
